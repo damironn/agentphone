@@ -1,0 +1,9 @@
+# Never commit credentials or run output.
+accounts.txt
+*.accounts.txt
+.env
+out/
+SECRETS.md
+bin/
+dist/
+.DS_Store

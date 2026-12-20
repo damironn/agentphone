@@ -1,0 +1,6 @@
+# One account per line: email|password
+# The password may contain extra "|" characters; only the first is the separator.
+# Copy this file to accounts.txt (git-ignored) and fill in real values.
+# examples:
+# someone@yourdomain.com|your-password
+# another@yourdomain.com|p@ss|with|pipes

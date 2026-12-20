@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="agentphone — AgentPhone signup automation on browser-use cloud browsers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07090b"/>
+      <stop offset="50%" stop-color="#0a110e"/>
+      <stop offset="100%" stop-color="#080d12"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="60%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="phoneStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0v34" fill="none" stroke="#ffffff" stroke-opacity="0.030" stroke-width="1"/>
+    </pattern>
+    <style>
+    
+    
+    
+    .title { font-family: 'DejaVuSans-Bold','DejaVu Sans',sans-serif; font-weight: 700; }
+    .sub   { font-family: 'DejaVuSans','DejaVu Sans',sans-serif; font-weight: 400; }
+    .mono  { font-family: 'DejaVuSansMono','DejaVu Sans Mono',monospace; }
+  </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <ellipse cx="1050" cy="90" rx="340" ry="230" fill="url(#glowA)"/>
+  <ellipse cx="180" cy="400" rx="320" ry="200" fill="url(#glowB)"/>
+  <rect x="0" y="0" width="1280" height="2" fill="url(#accent)" opacity="0.9"/>
+
+  <!-- mark: phone device with check -->
+  <g transform="translate(72,132)">
+    <rect x="1.5" y="1.5" width="71" height="117" rx="17" fill="#0d1512" fill-opacity="0.9"
+          stroke="url(#phoneStroke)" stroke-width="3"/>
+    <rect x="26" y="12" width="22" height="4.5" rx="2.25" fill="#4ade80" opacity="0.55"/>
+    <path d="M22 62l12 12 30-31" stroke="url(#accent)" stroke-width="7"
+          stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g stroke="url(#accent)" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M80 46c7 7 7 21 0 28" opacity="0.9"/>
+      <path d="M90 37c13 13 13 33 0 46" opacity="0.45"/>
+    </g>
+  </g>
+
+  <text x="184" y="188" class="title" font-size="72" fill="#f5f8f6" letter-spacing="-2.2">agentphone</text>
+  <text x="188" y="230" class="sub" font-size="19" fill="#93a49b">Google signup → US/CA number → API key,</text>
+  <text x="188" y="256" class="sub" font-size="19" fill="#93a49b">driven over raw CDP on cloud browsers.</text>
+
+  <!-- pills -->
+  <g transform="translate(188,286)">
+    <rect x="0" y="0" width="104" height="30" rx="15" fill="#22c55e" fill-opacity="0.14" stroke="#22c55e" stroke-opacity="0.45"/>
+    <text x="52" y="20" class="mono" font-size="12.5" fill="#6ee7a0" text-anchor="middle" letter-spacing="0.6">GO 1.22</text>
+
+    <rect x="116" y="0" width="140" height="30" rx="15" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.40"/>
+    <text x="186" y="20" class="mono" font-size="12.5" fill="#5eead4" text-anchor="middle" letter-spacing="0.6">CDP · RAW WS</text>
+
+    <rect x="268" y="0" width="126" height="30" rx="15" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.20"/>
+    <text x="331" y="20" class="mono" font-size="12.5" fill="#cfdad4" text-anchor="middle" letter-spacing="0.6">ZERO DEPS</text>
+  </g>
+
+  <!-- pipeline panel -->
+  <g transform="translate(752,84)">
+    <rect x="0" y="0" width="452" height="252" rx="18" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="26" y="34" class="mono" font-size="11.5" fill="#7e8d86" letter-spacing="1.8">SIGNUP PIPELINE</text>
+
+    <g class="mono" font-size="15" fill="#c6d2cc">
+      <text x="26" y="74">landing</text>
+      <text x="26" y="103">google_auth</text>
+      <text x="26" y="132">google_consent</text>
+      <text x="26" y="161">onboarding_form</text>
+      <text x="26" y="190">number_provisioning</text>
+      <text x="26" y="219">api_key</text>
+    </g>
+
+    <line x1="290" y1="68" x2="290" y2="213" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+    <g fill="#4ade80">
+      <circle cx="290" cy="68" r="4.5"/>
+      <circle cx="290" cy="97" r="4.5"/>
+      <circle cx="290" cy="126" r="4.5"/>
+      <circle cx="290" cy="155" r="4.5"/>
+      <circle cx="290" cy="184" r="4.5"/>
+      <circle cx="290" cy="213" r="4.5"/>
+    </g>
+    <g class="mono" font-size="14" fill="#4ade80">
+      <text x="312" y="73">done</text>
+      <text x="312" y="102">done</text>
+      <text x="312" y="131">done</text>
+      <text x="312" y="160">done</text>
+      <text x="312" y="189">done</text>
+      <text x="312" y="218">done</text>
+    </g>
+  </g>
+
+  <!-- outcome strip -->
+  <g transform="translate(752,364)">
+    <circle cx="5" cy="-5" r="4" fill="#22c55e"/>
+    <text x="20" y="0" class="mono" font-size="14" fill="#9fb0a8">+1 (938) 377-8219</text>
+    <text x="20" y="24" class="mono" font-size="14" fill="#9fb0a8">sk_live_…9EV0</text>
+    <text x="250" y="0" class="mono" font-size="11.5" fill="#4ade80" letter-spacing="1.2">ACTIVE</text>
+    <text x="250" y="24" class="mono" font-size="11.5" fill="#2dd4bf" letter-spacing="1.2">MODE 0600</text>
+  </g>
+
+  <rect x="0" y="418" width="1280" height="2" fill="url(#accent)" opacity="0.45"/>
+</svg>
