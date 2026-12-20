@@ -568,9 +568,17 @@ func (r *Runner) buyFromDashboard(ctx context.Context) error {
 	// /numbers opens the purchase dialog on its own for an account with no
 	// number, so "Get my number" is already present. Only click a button to
 	// open the dialog when it is closed; otherwise skip straight to buying.
+	// The dialog is identified by its pre-pick controls: the US/CA country
+	// cards together with a "Get my number" action. "Create … Number" only
+	// renders after a country is chosen, so it cannot signal an open dialog.
 	dialogOpen, err := r.b.EvalBool(ctx, `
-		return [...document.querySelectorAll('button')]
-			.some(b => b.offsetParent !== null && /^Create\b.*Number$/i.test((b.innerText||'').replace(/\s+/g,' ').trim()));`)
+		const btns = [...document.querySelectorAll('button')]
+			.filter(b => b.offsetParent !== null)
+			.map(b => (b.innerText || '').replace(/\s+/g, ' ').trim());
+		const hasCards = btns.some(t => /^\S+\s*United States\b/i.test(t)) &&
+		                 btns.some(t => /^\S+\s*Canada\b/i.test(t));
+		const hasBuy = btns.some(t => /^Get my number$/i.test(t));
+		return hasCards && hasBuy;`)
 	if err != nil {
 		return fmt.Errorf("detect purchase dialog: %w", err)
 	}
@@ -648,6 +656,27 @@ func (r *Runner) selectDialogCountry(ctx context.Context) error {
 	}
 	if res != "ok" {
 		return fmt.Errorf("card for %s not found (%s)", label, res)
+	}
+
+	// The card click must actually select it: the dialog only renders its
+	// "Create … Number" action once a country is chosen. Verify before the
+	// caller looks for that action, otherwise it fails one step too late with
+	// a confusing "element not found".
+	if err := r.sleep(ctx, 400*time.Millisecond); err != nil {
+		return err
+	}
+	selected, err := r.b.EvalBool(ctx, `
+		return [...document.querySelectorAll('button')]
+			.some(b => b.offsetParent !== null && /^Create\b.*Number$/i.test((b.innerText||'').replace(/\s+/g,' ').trim()));`)
+	if err != nil {
+		return fmt.Errorf("verify country selection: %w", err)
+	}
+	if !selected {
+		state, _ := r.b.EvalString(ctx, `return JSON.stringify({
+			buttons: [...document.querySelectorAll('button')]
+				.map(b => (b.innerText||'').replace(/\s+/g,' ').trim()).filter(Boolean).slice(0, 12)
+		})`)
+		return fmt.Errorf("country %s did not register (no Create action); state=%s", label, state)
 	}
 	return nil
 }

@@ -2,8 +2,19 @@
 accounts.txt
 *.accounts.txt
 .env
+.env.*
+!.env.example
+
+# Output directories: any "out" or "out-*" / "out*" run folder holds ledgers,
+# session URLs, phone numbers, and a 0600 file with full API keys.
 out/
-SECRETS.md
+out*/
+out-*/
+
+# Build artifacts
 bin/
 dist/
+*.exe
+
+# macOS
 .DS_Store

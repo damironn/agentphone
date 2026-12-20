@@ -32,7 +32,7 @@
 
 ```bash
 git clone https://github.com/damironn/agentphone && cd agentphone
-cp .env.example .env                  # isi BROWSER_USE_API_KEY
+cp .env.example .env                  # isi BROWSER_USE_API_KEY (dibaca otomatis)
 cp accounts.example.txt accounts.txt  # isi email|password
 make build
 ```
@@ -260,7 +260,13 @@ Lihat [`.env.example`](.env.example). Yang mempengaruhi biaya atau perilaku:
 | `AGENTPHONE_DEMO` | `skip` | `skip` atau `call_in` |
 | `AP_RESUME` | `true` | lewati akun yang sukses |
 
-Flag CLI menimpa env, mis. `--workers 5 --country CA --api-key=false`.
+`.env` dibaca otomatis oleh setiap perintah (`run`, `doctor`, `messages`). Urutan prioritas:
+
+```
+flag CLI  >  environment variable  >  .env  >  default
+```
+
+Variabel kosong diabaikan, jadi meng-export `BROWSER_USE_API_KEY=` tidak akan menimpa nilai di `.env`. Pakai `AP_ENV_FILE` untuk menunjuk file lain. Flag CLI menimpa semuanya, mis. `--workers 5 --country CA --api-key=false`.
 
 ---
 

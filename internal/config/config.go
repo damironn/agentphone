@@ -69,8 +69,19 @@ type Runner struct {
 	DryRun   bool
 }
 
-// Load resolves configuration from the process environment.
+// Load resolves configuration from .env (if present) and the environment.
+//
+// Precedence: CLI flags > real environment > .env > defaults. Loading .env here
+// keeps every entry point (run, doctor, messages) consistent.
 func Load() (*Config, error) {
+	if path := os.Getenv("AP_ENV_FILE"); path != "" {
+		if err := LoadDotEnv(path); err != nil {
+			return nil, fmt.Errorf("read %s: %w", path, err)
+		}
+	} else if err := LoadDotEnv(".env"); err != nil {
+		return nil, fmt.Errorf("read .env: %w", err)
+	}
+
 	wk, err := strconv.Atoi(env("AP_WORKERS", "2"))
 	if err != nil || wk < 1 {
 		return nil, fmt.Errorf("AP_WORKERS must be a positive integer")
@@ -213,8 +224,10 @@ func env(k, def string) string {
 
 func envInt(k string, def int) int {
 	if v, ok := os.LookupEnv(k); ok {
-		if n, err := strconv.Atoi(strings.TrimSpace(v)); err == nil {
-			return n
+		if s := strings.TrimSpace(v); s != "" {
+			if n, err := strconv.Atoi(s); err == nil {
+				return n
+			}
 		}
 	}
 	return def
